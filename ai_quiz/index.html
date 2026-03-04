@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ethics Quiz for Consultants</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- WELCOME SCREEN -->
+        <div id="welcome-screen" class="screen active">
+            <div class="content">
+                <h1 class="title">AI Ethics Quiz</h1>
+                <p class="subtitle">Discover your AI ethics stance as a consultant</p>
+                <p class="description">
+                    This quiz will help you understand your approach to AI ethics in consulting.
+                    Answer 7 questions about real scenarios you might face.
+                </p>
+                <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- QUESTION SCREEN -->
+        <div id="question-screen" class="screen">
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="question-counter" id="question-counter">Question 1 of 7</p>
+
+                <div id="question-content">
+                    <!-- Dynamic content injected by quiz.js -->
+                    <p class="scenario" id="scenario"></p>
+                    <h2 class="question-text" id="question-text"></h2>
+
+                    <!-- For multiple-choice questions -->
+                    <div id="answers-container" class="answers-container">
+                        <!-- Answer buttons injected here -->
+                    </div>
+
+                    <!-- For slider questions -->
+                    <div id="slider-container" class="slider-container" style="display: none;">
+                        <div class="slider-labels">
+                            <span class="label-left" id="label-left"></span>
+                            <span class="label-center" id="label-center"></span>
+                            <span class="label-right" id="label-right"></span>
+                        </div>
+                        <input type="range" id="slider" min="0" max="100" value="50" class="slider">
+                        <div class="slider-value" id="slider-value">50</div>
+                        <button id="slider-next-btn" class="btn btn-primary">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOADING SCREEN -->
+        <div id="loading-screen" class="screen">
+            <div class="content loading-content">
+                <div class="loading-spinner"></div>
+                <h2 class="loading-text">Calculating your results...</h2>
+            </div>
+        </div>
+
+        <!-- EMAIL GATE SCREEN -->
+        <div id="email-gate-screen" class="screen">
+            <div class="content">
+                <h1 class="gate-title">Get your results + ongoing insights</h1>
+                <p class="gate-description">
+                    Subscribe to receive your full AI ethics profile plus articles and insights
+                    on navigating AI in consulting work.
+                </p>
+
+                <form id="gate-email-form" class="gate-form">
+                    <input
+                        type="email"
+                        id="gate-email-input"
+                        placeholder="your.email@example.com"
+                        required
+                        class="email-input gate-email-input"
+                    >
+                    <button type="submit" class="btn btn-primary btn-large">Subscribe & See Results</button>
+                </form>
+                <p id="gate-email-feedback" class="email-feedback"></p>
+
+                <button id="skip-btn" class="btn btn-text">Skip to results</button>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="results-screen" class="screen">
+            <div class="content">
+                <h1 class="results-title">Your Profile</h1>
+                <div class="profile-card">
+                    <h2 class="profile-name" id="profile-name"></h2>
+                    <p class="profile-tagline" id="profile-tagline"></p>
+                    <p class="profile-description" id="profile-description"></p>
+
+                    <div class="traits-container">
+                        <h3>Key Traits</h3>
+                        <div id="traits-list" class="traits-list">
+                            <!-- Trait badges injected here -->
+                        </div>
+                    </div>
+
+                    <div class="recommendation-container">
+                        <h3>Recommendation</h3>
+                        <p id="recommendation-text" class="recommendation-text"></p>
+                    </div>
+                </div>
+
+                <!-- Email Opt-in -->
+                <div class="email-optin" id="email-optin">
+                    <h3>Want more insights on AI ethics?</h3>
+                    <p>Get updates and articles delivered to your inbox.</p>
+                    <form id="email-form">
+                        <input
+                            type="email"
+                            id="email-input"
+                            placeholder="your.email@example.com"
+                            required
+                            class="email-input"
+                        >
+                        <button type="submit" class="btn btn-secondary">Subscribe</button>
+                    </form>
+                    <p id="email-feedback" class="email-feedback"></p>
+                </div>
+
+                <button id="retake-btn" class="btn btn-outline">Retake Quiz</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Load JavaScript files -->
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
